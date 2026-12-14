@@ -9,6 +9,7 @@ from .base import PinbridgeModel
 
 class Plan(str, Enum):
     FREE = "free"
+    EXPLORER = "explorer"
     STARTER = "starter"
     GROWTH = "growth"
     PRO = "pro"
