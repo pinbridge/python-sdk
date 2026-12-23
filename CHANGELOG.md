@@ -11,6 +11,9 @@
 - The models that only those methods used are removed too: `CheckoutRequest`,
   `CheckoutResponse`, `PortalResponse`, `PricingCatalogResponse`, `PricingPlanResponse` and
   `PricingAmountResponse`.
+- The SDK no longer reads the plan catalog (the prices and limits of other plans).
+  `client.billing.status()` covers only the workspace's own plan. Plans are compared and changed
+  on the Billing page of the web app.
 
 ### Unchanged
 

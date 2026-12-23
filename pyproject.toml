@@ -11,7 +11,7 @@ license = { file = "LICENSE" }
 requires-python = ">=3.10"
 authors = [{ name = "PinBridge" }]
 keywords = ["pinbridge", "sdk", "api", "pinterest"]
-urls = { Homepage = "https://pinbridge.io", Documentation = "https://www.pinbridge.io/docs/python-sdk/", Repository = "https://github.com/pinbridge/python-sdk", Issues = "https://github.com/pinbridge/python-sdk/issues" }
+urls = { Homepage = "https://pinbridge.io", Documentation = "https://www.pinbridge.io/docs/python-sdk/", Repository = "https://github.com/pinbridge/python-sdk", Issues = "https://github.com/pinbridge/python-sdk/issues", Changelog = "https://github.com/pinbridge/python-sdk/blob/main/CHANGELOG.md" }
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",

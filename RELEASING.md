@@ -21,8 +21,10 @@ No API token secret is required when trusted publishing is configured correctly.
 ## Release process
 
 1. Update version in `pyproject.toml` and `src/pinbridge_sdk/_version.py`.
-2. Commit and push to `main`.
-3. Create and push a version tag:
+2. In `CHANGELOG.md`, replace `(unreleased)` in the heading of the version you are releasing
+   with the release date, for example `## 1.14.0 (2027-01-05)`.
+3. Commit and push to `main`.
+4. Create and push a version tag:
 
 ```bash
 git tag v0.1.0
