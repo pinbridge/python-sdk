@@ -23,7 +23,6 @@ from _payloads import (
     me_response,
     pin_response,
     pinterest_account_response,
-    pricing_catalog_response,
     profile_response,
     project_switch_response,
     projects_context_response,
@@ -40,17 +39,14 @@ from pinbridge_sdk.models import (
     APIKeyCreate,
     APIKeyUpdate,
     AssetType,
-    BillingCycle,
     BoardCreateRequest,
     ChangePasswordRequest,
-    CheckoutRequest,
     ForgotPasswordRequest,
     ImportJobStatus,
     ImportSourceType,
     LoginRequest,
     PinCreate,
     PinImportCreate,
-    Plan,
     ProfileUpdateRequest,
     RegisterRequest,
     ResetPasswordRequest,
@@ -227,14 +223,6 @@ async def test_async_resource_methods_end_to_end() -> None:
 
         if (method, path) == ("GET", "/v1/rate-meter"):
             return httpx.Response(200, json=rate_meter_response())
-        if (method, path) == ("GET", "/v1/billing/pricing"):
-            return httpx.Response(200, json=pricing_catalog_response())
-        if (method, path) == ("POST", "/v1/billing/checkout"):
-            payload = _request_json(request)
-            assert payload["billing_cycle"] == "monthly"
-            return httpx.Response(200, json={"url": "https://checkout.stripe.test"})
-        if (method, path) == ("POST", "/v1/billing/portal"):
-            return httpx.Response(200, json={"url": "https://portal.stripe.test"})
         if (method, path) == ("GET", "/v1/billing/status"):
             return httpx.Response(200, json=billing_status_response())
 
@@ -410,12 +398,7 @@ async def test_async_resource_methods_end_to_end() -> None:
         await client.webhooks.delete(UUID3)
 
         await client.rate_meter.get(UUID4)
-        await client.billing.pricing()
-        await client.billing.checkout(
-            CheckoutRequest(plan=Plan.STARTER, billing_cycle=BillingCycle.MONTHLY)
-        )
-        await client.billing.portal()
-        await client.billing.status()
+        assert (await client.billing.status()).calls_used == 10
 
         logs = await client.activity_logs.list(limit=10)
         assert len(logs.items) == 1

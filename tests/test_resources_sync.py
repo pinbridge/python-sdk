@@ -23,7 +23,6 @@ from _payloads import (
     me_response,
     pin_response,
     pinterest_account_response,
-    pricing_catalog_response,
     profile_response,
     project_switch_response,
     projects_context_response,
@@ -40,10 +39,8 @@ from pinbridge_sdk.models import (
     APIKeyCreate,
     APIKeyUpdate,
     AssetType,
-    BillingCycle,
     BoardCreateRequest,
     ChangePasswordRequest,
-    CheckoutRequest,
     ForgotPasswordRequest,
     ImportJobStatus,
     ImportSourceType,
@@ -291,17 +288,6 @@ def test_sync_resource_methods_end_to_end() -> None:
             assert request.url.params["account_id"] == UUID4
             return httpx.Response(200, json=rate_meter_response())
 
-        if (method, path) == ("GET", "/v1/billing/pricing"):
-            return httpx.Response(200, json=pricing_catalog_response())
-
-        if (method, path) == ("POST", "/v1/billing/checkout"):
-            payload = _request_json(request)
-            assert payload["plan"] == "starter"
-            return httpx.Response(200, json={"url": "https://checkout.stripe.test"})
-
-        if (method, path) == ("POST", "/v1/billing/portal"):
-            return httpx.Response(200, json={"url": "https://portal.stripe.test"})
-
         if (method, path) == ("GET", "/v1/billing/status"):
             return httpx.Response(200, json=billing_status_response())
 
@@ -506,12 +492,6 @@ def test_sync_resource_methods_end_to_end() -> None:
         client.webhooks.delete(UUID3)
 
         assert client.rate_meter.get(UUID4).global_.capacity == 1200
-        assert client.billing.pricing().source == "cache"
-        checkout = client.billing.checkout(
-            CheckoutRequest(plan=Plan.STARTER, billing_cycle=BillingCycle.MONTHLY)
-        )
-        assert checkout.url
-        assert client.billing.portal().url
         assert client.billing.status().calls_used == 10
 
         logs = client.activity_logs.list(limit=10)
@@ -527,7 +507,7 @@ def test_sync_resource_methods_end_to_end() -> None:
     assert ("POST", "/v1/pins") in seen
     assert ("POST", "/v1/assets/images") in seen
     assert ("POST", "/v1/assets/videos") in seen
-    assert ("GET", "/v1/billing/pricing") in seen
+    assert ("GET", "/v1/billing/status") in seen
     assert ("POST", "/v1/auth/forgot-password") in seen
     assert ("POST", "/v1/auth/reset-password") in seen
     assert ("POST", "/v1/auth/change-password") in seen

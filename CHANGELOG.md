@@ -1,0 +1,20 @@
+# Changelog
+
+## 1.14.0 (unreleased)
+
+### Breaking changes
+
+- `client.billing.checkout()`, `client.billing.portal()` and `client.billing.pricing()` are
+  removed from the sync and the async client. They called endpoints that only the PinBridge web
+  app uses. Plans, payment details and invoices are managed on the Billing page of the
+  [web app](https://app.pinbridge.io).
+- The models that only those methods used are removed too: `CheckoutRequest`,
+  `CheckoutResponse`, `PortalResponse`, `PricingCatalogResponse`, `PricingPlanResponse` and
+  `PricingAmountResponse`.
+
+### Unchanged
+
+- `client.billing.status()` still returns the plan, the quota and storage use
+  (`GET /v1/billing/status`), and `client.rate_meter.get()` still works as before.
+
+Earlier versions are listed on the [GitHub tags page](https://github.com/pinbridge/python-sdk/tags).

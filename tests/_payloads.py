@@ -274,41 +274,6 @@ def webhook_response() -> dict:
     }
 
 
-def pricing_catalog_response() -> dict:
-    return {
-        "source": "cache",
-        "refreshed_at": TS,
-        "plans": [
-            {
-                "plan": "starter",
-                "name": "Starter",
-                "subtitle": "For small teams",
-                "highlight": False,
-                "feature_bullets": ["1000 API calls"],
-                "monthly_overage": None,
-                "quota_calls_monthly": 1000,
-                "pinterest_accounts_limit": 2,
-                "uploaded_media_assets": True,
-                "bulk_imports": True,
-                "activity_log_retention_days": 30,
-                "overage_billing_threshold_pins": 100,
-                "monthly_price": {
-                    "billing_cycle": "monthly",
-                    "unit_amount": 1900,
-                    "currency": "usd",
-                    "amount_display": "$19",
-                },
-                "annual_price": {
-                    "billing_cycle": "annual",
-                    "unit_amount": 19000,
-                    "currency": "usd",
-                    "amount_display": "$190",
-                },
-            }
-        ],
-    }
-
-
 def billing_status_response() -> dict:
     return {
         "plan": "starter",
