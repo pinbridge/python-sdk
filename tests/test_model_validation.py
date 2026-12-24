@@ -12,7 +12,6 @@ from pinbridge_sdk.models import (
     PinCreate,
     PinImportCreate,
     PinResponse,
-    PricingCatalogResponse,
     RegisterRequest,
     ScheduleCreate,
     WebhookCreate,
@@ -45,44 +44,9 @@ def test_current_billing_payloads_parse() -> None:
             "bulk_imports": True,
         }
     )
-    pricing = PricingCatalogResponse.model_validate(
-        {
-            "source": "cache",
-            "refreshed_at": "2026-02-28T00:00:00Z",
-            "plans": [
-                {
-                    "plan": "starter",
-                    "name": "Starter",
-                    "subtitle": "For small teams",
-                    "highlight": False,
-                    "feature_bullets": ["1000 API calls"],
-                    "monthly_overage": None,
-                    "quota_calls_monthly": 1000,
-                    "pinterest_accounts_limit": 2,
-                    "uploaded_media_assets": True,
-                    "bulk_imports": True,
-                    "activity_log_retention_days": 30,
-                    "overage_billing_threshold_pins": 100,
-                    "monthly_price": {
-                        "billing_cycle": "monthly",
-                        "unit_amount": 1900,
-                        "currency": "usd",
-                        "amount_display": "$19",
-                    },
-                    "annual_price": {
-                        "billing_cycle": "annual",
-                        "unit_amount": 19000,
-                        "currency": "usd",
-                        "amount_display": "$190",
-                    },
-                }
-            ],
-        }
-    )
 
     assert billing.credits_remaining == 0
     assert billing.storage_quota_bytes == 7516192768
-    assert pricing.plans[0].overage_billing_threshold_pins == 100
 
 
 def test_import_job_payloads_parse() -> None:

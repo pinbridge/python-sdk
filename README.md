@@ -7,6 +7,7 @@ Official Python SDK for the PinBridge API, including multipart image and video a
 - Python SDK guide: https://www.pinbridge.io/docs/python-sdk/
 - API reference: https://www.pinbridge.io/docs/api/
 - Runnable examples: https://github.com/pinbridge/python-examples
+- Changelog (check it before upgrading): https://github.com/pinbridge/python-sdk/blob/main/CHANGELOG.md
 
 The `docs/` folder holds the MkDocs source for the SDK reference. `docs/development.md`
 explains how to build it locally.
@@ -88,8 +89,8 @@ from pinbridge_sdk import AsyncPinbridgeClient
 
 async def run() -> None:
     async with AsyncPinbridgeClient(api_key="pb_live_...") as client:
-        pricing = await client.billing.pricing()
-        print(pricing.source)
+        status = await client.billing.status()
+        print(status.plan, status.calls_used, status.quota_calls_monthly)
 ```
 
 ## Resource Guide
@@ -404,11 +405,15 @@ Search, sort, `list_page` totals, the asset filters and the dashboard need API 1
 
 ### Billing and Rate Meter (`client.billing`, `client.rate_meter`)
 
-- `client.billing.pricing()`
-- `client.billing.checkout(CheckoutRequest | dict)`
-- `client.billing.portal()`
 - `client.billing.status()`
 - `client.rate_meter.get(account_id)`
+
+The API and the SDK only read billing: `client.billing.status()` returns the plan, the quota and
+storage use. Plans, payment details and invoices are managed on the Billing page of the
+[PinBridge web app](https://app.pinbridge.io).
+
+`client.billing.checkout()`, `portal()` and `pricing()` were removed in 1.14.0. The
+[changelog](https://github.com/pinbridge/python-sdk/blob/main/CHANGELOG.md) lists what changed.
 
 ### Team (`client.team`)
 

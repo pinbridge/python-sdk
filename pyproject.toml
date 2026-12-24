@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pinbridge-sdk"
-version = "1.13.0"
+version = "1.14.0"
 description = "Official Python SDK for the PinBridge API"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 authors = [{ name = "PinBridge" }]
 keywords = ["pinbridge", "sdk", "api", "pinterest"]
-urls = { Homepage = "https://pinbridge.io", Documentation = "https://www.pinbridge.io/docs/python-sdk/", Repository = "https://github.com/pinbridge/python-sdk", Issues = "https://github.com/pinbridge/python-sdk/issues" }
+urls = { Homepage = "https://pinbridge.io", Documentation = "https://www.pinbridge.io/docs/python-sdk/", Repository = "https://github.com/pinbridge/python-sdk", Issues = "https://github.com/pinbridge/python-sdk/issues", Changelog = "https://github.com/pinbridge/python-sdk/blob/main/CHANGELOG.md" }
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",

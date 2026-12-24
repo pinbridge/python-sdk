@@ -1,40 +1,19 @@
-"""Billing and usage resources."""
+"""Billing status and rate meter resources.
+
+The API and the SDK only read billing. Plans, payment details and invoices are managed on the
+Billing page of the PinBridge web app.
+"""
 
 from __future__ import annotations
 
-from collections.abc import Mapping
-from typing import Any
 from uuid import UUID
 
-from ..models.billing import (
-    BillingStatusResponse,
-    CheckoutRequest,
-    CheckoutResponse,
-    PortalResponse,
-    PricingCatalogResponse,
-)
+from ..models.billing import BillingStatusResponse
 from ..models.system import RateMeterResponse
 from .base import AsyncAPIResource, SyncAPIResource
 
 
 class BillingResource(SyncAPIResource):
-    def pricing(self) -> PricingCatalogResponse:
-        response = self._request("GET", "/v1/billing/pricing")
-        return self._model(PricingCatalogResponse, response)
-
-    def checkout(self, data: CheckoutRequest | Mapping[str, Any]) -> CheckoutResponse:
-        payload = (
-            data.model_dump(mode="json", exclude_none=True)
-            if isinstance(data, CheckoutRequest)
-            else dict(data)
-        )
-        response = self._request("POST", "/v1/billing/checkout", json=payload)
-        return self._model(CheckoutResponse, response)
-
-    def portal(self) -> PortalResponse:
-        response = self._request("POST", "/v1/billing/portal")
-        return self._model(PortalResponse, response)
-
     def status(self) -> BillingStatusResponse:
         response = self._request("GET", "/v1/billing/status")
         return self._model(BillingStatusResponse, response)
@@ -47,23 +26,6 @@ class RateMeterResource(SyncAPIResource):
 
 
 class AsyncBillingResource(AsyncAPIResource):
-    async def pricing(self) -> PricingCatalogResponse:
-        response = await self._request("GET", "/v1/billing/pricing")
-        return self._model(PricingCatalogResponse, response)
-
-    async def checkout(self, data: CheckoutRequest | Mapping[str, Any]) -> CheckoutResponse:
-        payload = (
-            data.model_dump(mode="json", exclude_none=True)
-            if isinstance(data, CheckoutRequest)
-            else dict(data)
-        )
-        response = await self._request("POST", "/v1/billing/checkout", json=payload)
-        return self._model(CheckoutResponse, response)
-
-    async def portal(self) -> PortalResponse:
-        response = await self._request("POST", "/v1/billing/portal")
-        return self._model(PortalResponse, response)
-
     async def status(self) -> BillingStatusResponse:
         response = await self._request("GET", "/v1/billing/status")
         return self._model(BillingStatusResponse, response)
