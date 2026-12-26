@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.14.1 (2026-12-26)
+
+### Added
+
+- `AccountAnalyticsResponse.restriction_status` and `PinAnalyticsResponse.restriction_status`:
+  `"hidden"` or `"suspended"` when Pinterest has restricted the account, `None` otherwise. For
+  such an account the analytics always come from PinBridge's stored history, whatever `source`
+  asks for, and stop at `data_as_of`. A metric that is not stored is `None`.
+
+### Changed
+
+- Creating or renaming a board with a name the account already uses is answered with 409
+  `board_name_taken`, so it raises `APIError` where it raised `ValidationError`. The error
+  message names the existing board when it was found.
+
 ## 1.14.0 (2026-12-24)
 
 ### Breaking changes
