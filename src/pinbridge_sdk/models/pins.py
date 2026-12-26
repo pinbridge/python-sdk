@@ -270,6 +270,9 @@ class PinAnalyticsResponse(PinbridgeModel):
     history_start: date | None = None
     # Set when the pin no longer exists on Pinterest (API 1.35.0+).
     removed_from_pinterest_at: datetime | None = None
+    # "hidden" or "suspended" when Pinterest restricted the pin's account (API 1.129.0+):
+    # the figures then always come from stored history and stop at data_as_of.
+    restriction_status: str | None = None
 
 
 class PinRetryRequest(PinbridgeModel):

@@ -101,6 +101,9 @@ class AccountAnalyticsResponse(PinbridgeModel):
     source: str | None = None
     data_as_of: datetime | None = None
     history_start: date | None = None
+    # "hidden" or "suspended" when Pinterest restricted the account (API 1.129.0+): the
+    # figures then always come from stored history and stop at data_as_of.
+    restriction_status: str | None = None
 
 
 class RelatedTermsItem(PinbridgeModel):
